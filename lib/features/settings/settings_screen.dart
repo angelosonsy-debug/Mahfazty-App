@@ -316,11 +316,13 @@ class _BackupSectionState extends State<_BackupSection> {
     final stamp = '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}'
         '_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}';
     final fileName = 'mahfazty_backup_$stamp.json';
-    try {
-      await SharePlus.instance.share(ShareParams(
-        files: [XFile.fromData(utf8.encode(json), mimeType: 'application/json')],
-        fileNameOverrides: [fileName],
-      ));
+        try {
+      // share_plus: ^10.x بيستخدم الـ API الكلاسيكي (Share.shareXFiles)،
+      // مش SharePlus.instance/ShareParams - ده اتضاف في إصدارات أحدث
+      // (13.x) بتطلب Dart >=3.10 (راجع ملحوظة النسخة في pubspec.yaml).
+      await Share.shareXFiles(
+        [XFile.fromData(utf8.encode(json), mimeType: 'application/json', name: fileName)],
+      );
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
