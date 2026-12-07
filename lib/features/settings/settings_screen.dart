@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:cross_file/cross_file.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/services/transaction_notifier.dart';
 import '../../core/widgets/banner_ad_widget.dart';
